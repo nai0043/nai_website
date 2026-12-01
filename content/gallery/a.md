@@ -1,6 +1,6 @@
 ---
 title: a
-image: /images/ドリームコアーdoll02.png
+image: /images/icon.png
 category: a
 description: a
 ---
