@@ -4,7 +4,7 @@ backend:
   branch: main
 
 media_folder: "images"
-public_folder: "/images"
+public_folder: "/nai_website/images"
 
 collections:
   - name: "gallery"
