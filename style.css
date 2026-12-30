@@ -474,7 +474,7 @@ text-align: left;
     }
 
     .header h1 {
-        font-size: 23px;
+        font-size: 30px;
         letter-spacing: 2px;
         margin: 5px 0;
     }
@@ -520,15 +520,15 @@ text-align: left;
     }
 
     .character h2 {
-        font-size: 23px;
-        font-weight: 400;
+        font-size: 30px;
+        font-weight: 600;
         letter-spacing: 1px;
         color: #F4F4F1;
     }
 
     .serection-heading p {
-        font-size: 15px;
-        font-weight: 400;
+        font-size: 20px;
+        font-weight: 500;
         letter-spacing: 2px;
         color: #C5A45B;
     }
@@ -556,7 +556,8 @@ text-align: left;
     }
 
     .character-number {
-        font-size: 11px;
+        font-size: 18px;
+        font-weight: 500;
         letter-spacing: 2px;
         margin-top: 8px;
         color: #C5A45B;
@@ -571,7 +572,7 @@ text-align: left;
     /* VIEW ALL WORKS */
     .view-all {
         font-size: 15px;
-        font-weight: 400;
+        font-weight: 500;
         letter-spacing: 2px;
         margin-top: 25px;
         
