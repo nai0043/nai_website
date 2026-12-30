@@ -251,7 +251,8 @@ font-size: 15px;
     margin-top: 10px;
 
     font-family: "finalsix", sans-serif;
-    font-size: 11px;
+    font-size: 15px;
+    font-weight: 300;
     letter-spacing: 2px;
     color: #C5A45B;
 }
@@ -320,8 +321,8 @@ text-align: left;
 
 .profile-section h2 {
     font-family: finalsix, sans-serif;
-    font-size: 13px;
-    font-weight: 250;
+    font-size: 15px;
+    font-weight: 300;
     letter-spacing: 3px;
     color: #C5A45B;
     margin-bottom: 2px;
