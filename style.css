@@ -189,10 +189,14 @@ font-style: normal;
     font-family: "finalsix", sans-serif;
 font-weight: 100;
 font-style: normal;
+font-size: 15px;
 }
 
+.serection-heading h2 {
+    font-size: 30px;
+}
 .serection-heading p {
-    font-size: 10px;
+    font-size: 15px;
     letter-spacing: 3px;
     color: #C5A45B;
     margin-top: 8px;
@@ -470,7 +474,7 @@ text-align: left;
     }
 
     .header h1 {
-        font-size: 18px;
+        font-size: 23px;
         letter-spacing: 2px;
         margin: 5px 0;
     }
@@ -484,7 +488,7 @@ text-align: left;
     }
 
     .nav a {
-        font-size: 12px;
+        font-size: 14px;
         letter-spacing: 1px;
         color: #F4F4F1;
     }
@@ -516,13 +520,15 @@ text-align: left;
     }
 
     .character h2 {
-        font-size: 19px;
+        font-size: 23px;
+        font-weight: 400;
         letter-spacing: 1px;
         color: #F4F4F1;
     }
 
     .serection-heading p {
-        font-size: 10px;
+        font-size: 15px;
+        font-weight: 400;
         letter-spacing: 2px;
         color: #C5A45B;
     }
@@ -564,10 +570,11 @@ text-align: left;
 
     /* VIEW ALL WORKS */
     .view-all {
-        font-size: 11px;
+        font-size: 15px;
+        font-weight: 400;
         letter-spacing: 2px;
         margin-top: 25px;
-        color: #A4FF55;
+        
     }
 
 
