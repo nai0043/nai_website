@@ -67,7 +67,7 @@ font-style: normal;
 .character-number {
     color: #C5A45B;
     font-family: "finalsix", sans-serif;
-    font-size: 12px;
+    font-size: 15px;
     letter-spacing: 3px;
     margin: 12px 0 0;
     text-align: center;
@@ -183,6 +183,7 @@ font-style: normal;
     letter-spacing: 4px;
     color: #8BFF36;
     margin-top: 15px;
+    margin-bottom: 5px;
 }
 
 .main-visual p {
@@ -193,13 +194,17 @@ font-size: 15px;
 }
 
 .serection-heading h2 {
-    font-size: 30px;
+    font-size: 40px;
+    font-weight: 500;
+    margin-top: 0;
+    margin-bottom: 0;
 }
 .serection-heading p {
-    font-size: 15px;
+    font-size: 22px;
+    font-weight: 300;
     letter-spacing: 3px;
     color: #C5A45B;
-    margin-top: 8px;
+    margin-top: 0px;
 }
 
 .view-all {
@@ -207,7 +212,7 @@ font-size: 15px;
     width: fit-content;
     margin-top: 35px;
     color: #88FF36;
-    font-size: 11px;
+    font-size: 15px;
     letter-spacing: 3px;
     text-decoration: none;
     transition: 0.3s ease;
