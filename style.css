@@ -234,6 +234,9 @@ font-size: 15px;
 }
 
 .profile-content {
+    font-family: "vdl-admin", sans-serif;
+    font-weight: 100;
+    font-style: normal;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -317,8 +320,8 @@ text-align: left;
 
 .profile-section h2 {
     font-family: finalsix, sans-serif;
-    font-size: 12px;
-    font-weight: 100;
+    font-size: 13px;
+    font-weight: 250;
     letter-spacing: 3px;
     color: #C5A45B;
     margin-bottom: 2px;
