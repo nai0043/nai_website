@@ -525,15 +525,15 @@ text-align: left;
     }
 
     .character h2 {
-        font-size: 30px;
-        font-weight: 600;
+        font-size: 25px;
+        font-weight: 550;
         letter-spacing: 1px;
         color: #F4F4F1;
     }
 
     .serection-heading p {
-        font-size: 20px;
-        font-weight: 500;
+        font-size: 18px;
+        font-weight: 450;
         letter-spacing: 2px;
         color: #C5A45B;
     }
@@ -562,7 +562,7 @@ text-align: left;
 
     .character-number {
         font-size: 18px;
-        font-weight: 500;
+        font-weight: 400;
         letter-spacing: 2px;
         margin-top: 8px;
         color: #C5A45B;
