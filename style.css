@@ -470,7 +470,7 @@ text-align: left;
     }
 
     .header h1 {
-        font-size: 16px;
+        font-size: 18px;
         letter-spacing: 2px;
         margin: 5px 0;
     }
@@ -484,8 +484,9 @@ text-align: left;
     }
 
     .nav a {
-        font-size: 10px;
+        font-size: 12px;
         letter-spacing: 1px;
+        color: #F4F4F1;
     }
 
     .nav a:not(:last-child)::after {
@@ -499,13 +500,14 @@ text-align: left;
     }
 
     .main-visual h2 {
-        font-size: 48px;
+        font-size: 56px;
         letter-spacing: 8px;
     }
 
     .main-visual p {
-        font-size: 9px;
+        font-size: 11px;
         letter-spacing: 2px;
+        color: #A4FF55;
     }
 
     /* キャラクターショーケース */
@@ -514,13 +516,15 @@ text-align: left;
     }
 
     .character h2 {
-        font-size: 16px;
+        font-size: 19px;
         letter-spacing: 1px;
+        color: #F4F4F1;
     }
 
     .serection-heading p {
-        font-size: 8px;
+        font-size: 10px;
         letter-spacing: 2px;
+        color: #C5A45B;
     }
 
     /* 三体横並びを維持 */
@@ -546,9 +550,10 @@ text-align: left;
     }
 
     .character-number {
-        font-size: 9px;
+        font-size: 11px;
         letter-spacing: 2px;
         margin-top: 8px;
+        color: #C5A45B;
     }
 
     .character-image {
@@ -559,9 +564,10 @@ text-align: left;
 
     /* VIEW ALL WORKS */
     .view-all {
-        font-size: 9px;
+        font-size: 11px;
         letter-spacing: 2px;
         margin-top: 25px;
+        color: #A4FF55;
     }
 
 
