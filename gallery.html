@@ -43,19 +43,34 @@
             <p>SERECTED WORKS / NAI.</p>
         </section>
 
-        <section class="gallery-content">
-            <p>WORKS COLLECTION</p>
+        
+    <section class="gallery-content">
 
-           <div class="gallery-list" id="gallery-list">
+        <p>WORKS COLLECTION</p>
+
+        <div class="gallery-category">
+            <h2>LIVE2D</h2>
+            <div class="gallery-list" id="live2d-list">
             </div>
-        </section>
+        </div>
+
+        <div class="gallery-category">
+            <h2>ILLUSTRATION</h2>
+            <div class="gallery-list" id="illustration-list">
+            </div>
+        </div>
+
+    </section>
+
         
     </main>
 
 <script>
 
+
 async function loadGallery() {
-    const list = document.getElementById("gallery-list");
+    const live2dList = document.getElementById("live2d-list");
+    const illustrationList = document.getElementById("illustration-list");
 
     try {
         const response = await fetch("data/gallery.json");
@@ -63,9 +78,11 @@ async function loadGallery() {
 
         const works = await response.json();
 
-        list.innerHTML = "";
+        live2dList.innerHTML = "";
+        illustrationList.innerHTML = "";
 
         works.forEach(work => {
+
             const card = document.createElement("a");
             card.href = "work.html?id=" + encodeURIComponent(work.id);
             card.className = "gallery-card";
@@ -94,16 +111,24 @@ async function loadGallery() {
             imageBox.appendChild(img);
             info.append(number, title, category);
             card.append(imageBox, info);
-            list.appendChild(card);
+
+            if (work.category === "Live2D") {
+                live2dList.appendChild(card);
+            } else if (work.category === "イラスト") {
+                illustrationList.appendChild(card);
+            }
+
         });
 
     } catch (error) {
         console.error(error);
-        list.textContent = "作品を読み込めませんでした。";
+        live2dList.textContent = "作品を読み込めませんでした。";
+        illustrationList.textContent = "作品を読み込めませんでした。";
     }
 }
 
 loadGallery();
+
 
 </script>
 </body>
