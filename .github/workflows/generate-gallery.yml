@@ -25,6 +25,8 @@ jobs:
         with:
           python-version: "3.x"
 
+      - name: Install PyYAML
+
       - name: Generate gallery JSON
         run: |
           python - <<'PY'
