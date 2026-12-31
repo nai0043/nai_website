@@ -2,12 +2,10 @@
 name: Generate Gallery JSON
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - main
-    paths:
-      - "content/gallery/**"
-      - ".github/workflows/generate-gallery.yml"
 
 permissions:
   contents: write
