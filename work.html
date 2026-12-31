@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>WORK | NAI. LIMINAL BOX</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+        (function(d) {
+            var config = {
+                kitId: 'evw3tdl',
+                scriptTimeout: 3000,
+                async: true
+            },
+            h = d.documentElement,
+            t = setTimeout(function() {
+                h.className = h.className.replace(/\bwf-loading\b/g, "") + " wf-inactive";
+            }, config.scriptTimeout),
+            tk = d.createElement("script"),
+            f = false,
+            s = d.getElementsByTagName("script")[0],
+            a;
+            h.className += " wf-loading";
+            tk.src = 'https://use.typekit.net/' + config.kitId + '.js';
+            tk.async = true;
+            tk.onload = tk.onreadystatechange = function() {
+                a = this.readyState;
+                if (f || a && a != "complete" && a != "loaded") return;
+                f = true;
+                clearTimeout(t);
+                try { Typekit.load(config); } catch(e) {}
+            };
+            s.parentNode.insertBefore(tk, s);
+        })(document);
+    </script>
+</head>
+
+<body>
+
+<header class="header">
+    <h1><a href="index.html">NAI.LIMINAL BOX</a></h1>
+
+    <nav class="nav">
+        <a href="gallery.html">ギャラリー</a>
+        <a href="profile.html">プロフィール</a>
+        <a href="commission.html">コミッション</a>
+        <a href="#">リンク</a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="work-detail" id="work-detail">
+        <p>LOADING...</p>
+    </section>
+
+</main>
+
+<script>
+async function loadWork() {
+    const detail = document.getElementById("work-detail");
+
+    const params = new URLSearchParams(window.location.search);
+    const workId = params.get("id");
+
+    try {
+        const response = await fetch("data/gallery.json");
+        if (!response.ok) throw new Error("JSON読み込み失敗");
+
+        const works = await response.json();
+        const work = works.find(item => item.id === workId);
+
+        if (!work) {
+            detail.textContent = "作品が見つかりませんでした。";
+            return;
+        }
+
+        detail.innerHTML = `
+            <p class="work-category">${work.category}</p>
+            <h2 class="work-title">${work.title}</h2>
+            <div class="work-image">
+                <img src="${work.image}" alt="${work.title}">
+            </div>
+            <p class="work-description">${work.description || ""}</p>
+            <a href="gallery.html" class="work-back">BACK TO GALLERY</a>
+        `;
+
+    } catch (error) {
+        console.error(error);
+        detail.textContent = "作品を読み込めませんでした。";
+    }
+}
+
+loadWork();
+</script>
+
+</body>
+</html>
