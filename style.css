@@ -465,6 +465,87 @@ text-align: left;
 }
 
 /* =========================
+   GALLERY PAGE
+========================= */
+
+.gallery-heading {
+    text-align: center;
+    padding: 60px 20px 35px;
+}
+
+.gallery-heading h2 {
+    font-family: "finalsix", sans-serif;
+    font-size: 48px;
+    font-weight: 500;
+    letter-spacing: 5px;
+    color: #F4F4F1;
+    margin: 0;
+}
+
+.gallery-heading p {
+    font-family: "finalsix", sans-serif;
+    font-size: 16px;
+    font-weight: 300;
+    letter-spacing: 3px;
+    color: #C5A45B;
+    margin-top: 12px;
+}
+
+.gallery-content > p {
+    font-family: "finalsix", sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    color: #8BFF36;
+    margin-bottom: 25px;
+}
+
+.gallery-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.gallary-card {
+    width: 100%;
+    min-width: 0;
+}
+
+.gallery-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: contain;
+}
+
+.gallery-info {
+    padding: 12px 2px;
+}
+
+.gallery-number {
+    font-family: "finalsix", sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #C5A45B;
+    margin: 0 0 6px;
+}
+
+.gallery-info h3 {
+    font-size: 16px;
+    font-weight: 500;
+    color: #F4F4F1;
+    margin: 0 0 8px;
+}
+
+.gallery-info span {
+    font-family: "finalsix", sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #8BFF36;
+}
+
+/* =========================
    MOBILE RESPONSIVE
 ========================= */
 
@@ -587,5 +668,30 @@ text-align: left;
         
     }
 
+    /* ギャラリーページ */
+    .gallery-heading {
+    padding: 40px 15px 25px;
+    }
+
+    .gallery-heading h2 {
+    font-size: 36px;
+    letter-spacing: 3px;
+    }
+
+    .gallery-heading p {
+        font-size: 12px;
+        letter-spacing: 2px;
+    }
+
+    .gallery-content > p {
+        font-size: 15px;
+        letter-spacing: 2px;
+    }
+
+    .gallery-list {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
 
 }
+
