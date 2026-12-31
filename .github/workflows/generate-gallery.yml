@@ -1,4 +1,5 @@
 
+
 name: Generate Gallery JSON
 
 on:
@@ -25,21 +26,28 @@ jobs:
         with:
           python-version: "3.x"
 
-      - name: Install PyYAML
-        run: pip install PyYAML
+      - name: Install dependencies
+        run: pip install PyYAML Pillow
 
-      - name: Generate gallery JSON
+      - name: Generate thumbnails and gallery JSON
         run: |
           python - <<'PY'
           import json
           from pathlib import Path
-
+          from PIL import Image
           import yaml
 
           works = []
 
+          image_folder = Path("images")
+          thumbnail_folder = image_folder / "thumbnails"
+          thumbnail_folder.mkdir(parents=True, exist_ok=True)
+
+          public_prefix = "/nai_website/"
+
           for file in sorted(Path("content/gallery").glob("*.md")):
               raw = file.read_text(encoding="utf-8")
+
               if not raw.startswith("---"):
                   continue
 
@@ -48,10 +56,41 @@ jobs:
                   continue
 
               data = yaml.safe_load(parts[1]) or {}
+
+              image_url = data.get("image", "")
+              thumbnail_url = image_url
+
+              if image_url.startswith(public_prefix):
+                  local_image = Path(image_url[len(public_prefix):])
+
+                  if local_image.exists():
+                      thumbnail_name = file.stem + ".webp"
+                      thumbnail_path = thumbnail_folder / thumbnail_name
+
+                      with Image.open(local_image) as img:
+                          img.thumbnail((800, 800))
+
+                          if img.mode not in ("RGB", "RGBA"):
+                              img = img.convert("RGBA")
+
+                          img.save(
+                              thumbnail_path,
+                              "WEBP",
+                              quality=85,
+                              method=6
+                          )
+
+                      thumbnail_url = (
+                          public_prefix
+                          + "images/thumbnails/"
+                          + thumbnail_name
+                      )
+
               works.append({
                   "id": file.stem,
                   "title": data.get("title", ""),
-                  "image": data.get("image", ""),
+                  "image": image_url,
+                  "thumbnail": thumbnail_url,
                   "category": data.get("category", ""),
                   "description": data.get("description", "")
               })
@@ -62,10 +101,10 @@ jobs:
           )
           PY
 
-      - name: Commit gallery JSON
+      - name: Commit gallery data and thumbnails
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/gallery.json
-          git diff --cached --quiet || git commit -m "Update gallery data"
+          git add data/gallery.json images/thumbnails/
+          git diff --cached --quiet || git commit -m "Update gallery data and thumbnails"
           git push

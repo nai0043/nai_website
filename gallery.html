@@ -74,8 +74,9 @@ async function loadGallery() {
             imageBox.className = "gallery-image";
 
             const img = document.createElement("img");
-            img.src = work.image;
+            img.src = work.thumbnail || work.image;
             img.alt = work.title;
+            img.loading = "lazy";
 
             const info = document.createElement("div");
             info.className = "gallery-info";
