@@ -37,6 +37,9 @@ jobs:
           from PIL import Image
           import yaml
 
+          # 大きなイラスト画像にも対応
+          Image.MAX_IMAGE_PIXELS = 400_000_000
+
           works = []
 
           image_folder = Path("images")
