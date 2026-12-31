@@ -1,0 +1,70 @@
+
+name: Generate Gallery JSON
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "content/gallery/**"
+      - ".github/workflows/generate-gallery.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Generate gallery JSON
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          import yaml
+
+          works = []
+
+          for file in sorted(Path("content/gallery").glob("*.md")):
+              raw = file.read_text(encoding="utf-8")
+              if not raw.startswith("---"):
+                  continue
+
+              parts = raw.split("---", 2)
+              if len(parts) < 3:
+                  continue
+
+              data = yaml.safe_load(parts[1]) or {}
+              works.append({
+                  "id": file.stem,
+                  "title": data.get("title", ""),
+                  "image": data.get("image", ""),
+                  "category": data.get("category", ""),
+                  "description": data.get("description", "")
+              })
+
+          Path("data/gallery.json").write_text(
+              json.dumps(works, ensure_ascii=False, indent=2),
+              encoding="utf-8"
+          )
+          PY
+
+      - name: Commit gallery JSON
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/gallery.json
+          git diff --cached --quiet || git commit -m "Update gallery data"
+          git push
