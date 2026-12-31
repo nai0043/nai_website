@@ -6,5 +6,13 @@
     "thumbnail": "/nai_website/images/thumbnails/あいう.webp",
     "category": "ああ",
     "description": "ああ"
+  },
+  {
+    "id": "テスト",
+    "title": "テスト",
+    "image": "/nai_website/images/omake.gif",
+    "thumbnail": "/nai_website/images/thumbnails/テスト.webp",
+    "category": "イラスト",
+    "description": "テストテスト"
   }
 ]
