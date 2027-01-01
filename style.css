@@ -619,32 +619,6 @@ text-align: left;
     border-color: #8BFF36;
 }
 
-/* 自動ウォーターマーク */
-.gallery-image,
-.work-image {
-  position: relative;
-}
-
-.gallery-image::after,
-.work-image::after {
-  content: "";
-  position: absolute;
-
-  width: 35%;
-  aspect-ratio: 1 / 1;
-
-  background-image: url("images/watermark.png");
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-
-  pointer-events: none;
-  z-index: 10;
-}
 
 /* =========================
    MOBILE RESPONSIVE
@@ -829,3 +803,60 @@ text-align: left;
 
 }
 
+
+/* =========================
+   WORK IMAGE SWITCHER
+========================= */
+
+.work-image-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+    margin: -15px 0 45px;
+    font-family: "finalsix", sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #C5A45B;
+}
+
+.work-image-button {
+    background: transparent;
+    border: 1px solid #C5A45B;
+    color: #C5A45B;
+    padding: 10px 22px;
+    font-family: "finalsix", sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.work-image-button:hover {
+    color: #8BFF36;
+    border-color: #8BFF36;
+    text-shadow: 0 0 8px rgba(139, 255, 54, 0.5);
+    box-shadow: 0 0 10px rgba(139, 255, 54, 0.15);
+}
+
+.work-image-controls span {
+    min-width: 45px;
+    text-align: center;
+}
+
+/* MOBILE */
+
+@media screen and (max-width: 600px) {
+
+    .work-image-controls {
+        gap: 15px;
+        margin: -10px 0 35px;
+        font-size: 11px;
+    }
+
+    .work-image-button {
+        padding: 10px 14px;
+        font-size: 10px;
+    }
+
+}

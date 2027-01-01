@@ -5,14 +5,13 @@
     <meta charset="UTF-8">
 
     <!-- Google Analytics 4 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-RPT3R1M14F"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-RPT3R1M14F');
-</script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RPT3R1M14F"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-RPT3R1M14F');
+    </script>
 
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <title>WORK | NAI. LIMINAL BOX</title>
@@ -70,6 +69,9 @@
 </main>
 
 <script>
+let currentImages = [];
+let currentIndex = 0;
+
 async function loadWork() {
     const detail = document.getElementById("work-detail");
 
@@ -88,15 +90,53 @@ async function loadWork() {
             return;
         }
 
+        currentImages = [
+            work.image,
+            ...(Array.isArray(work.variations) ? work.variations : [])
+        ].filter(Boolean);
+
+        currentIndex = 0;
+
         detail.innerHTML = `
-            <p class="work-category">${work.category}</p>
-            <h2 class="work-title">${work.title}</h2>
+            <p class="work-category">${work.category || ""}</p>
+            <h2 class="work-title">${work.title || ""}</h2>
+
             <div class="work-image">
-                <img src="${work.image}" alt="${work.title}">
+                <img id="work-main-image"
+                     src="${currentImages[0]}"
+                     alt="${work.title || ""}"
+                     draggable="false">
             </div>
+
+            <div class="work-image-controls" id="work-image-controls">
+                <button type="button" id="work-prev" class="work-image-button">
+                    ← PREV
+                </button>
+
+                <span id="work-image-count">1 / ${currentImages.length}</span>
+
+                <button type="button" id="work-next" class="work-image-button">
+                    NEXT →
+                </button>
+            </div>
+
             <p class="work-description">${work.description || ""}</p>
             <a href="gallery.html" class="work-back">BACK TO GALLERY</a>
         `;
+
+        const controls = document.getElementById("work-image-controls");
+
+        if (currentImages.length <= 1) {
+            controls.style.display = "none";
+        } else {
+            document.getElementById("work-prev").addEventListener("click", () => {
+                changeImage(-1);
+            });
+
+            document.getElementById("work-next").addEventListener("click", () => {
+                changeImage(1);
+            });
+        }
 
     } catch (error) {
         console.error(error);
@@ -104,13 +144,32 @@ async function loadWork() {
     }
 }
 
+function changeImage(direction) {
+    currentIndex += direction;
+
+    if (currentIndex < 0) {
+        currentIndex = currentImages.length - 1;
+    }
+
+    if (currentIndex >= currentImages.length) {
+        currentIndex = 0;
+    }
+
+    document.getElementById("work-main-image").src =
+        currentImages[currentIndex];
+
+    document.getElementById("work-image-count").textContent =
+        `${currentIndex + 1} / ${currentImages.length}`;
+}
+
 loadWork();
 
-loadGallery();
+document.addEventListener("contextmenu", e => {
+    if (e.target.tagName === "IMG") e.preventDefault();
+});
 
-document.querySelectorAll("img").forEach(img => {
-  img.addEventListener("contextmenu", e => e.preventDefault());
-  img.addEventListener("dragstart", e => e.preventDefault());
+document.addEventListener("dragstart", e => {
+    if (e.target.tagName === "IMG") e.preventDefault();
 });
 </script>
 
