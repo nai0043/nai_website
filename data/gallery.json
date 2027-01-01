@@ -1,5 +1,32 @@
 [
   {
+    "id": "【ご依頼】ベルステラ・フォールン様-1",
+    "title": "【ご依頼】ベルステラ・フォールン様",
+    "image": "/nai_website/images/watermarked/【ご依頼】ベルステラ・フォールン様-1.webp",
+    "thumbnail": "/nai_website/images/thumbnails/【ご依頼】ベルステラ・フォールン様-1.webp",
+    "variations": [],
+    "category": "【ご依頼】ベルステラ・フォールン様",
+    "description": "立ち絵イラスト…表情差分×４"
+  },
+  {
+    "id": "【ご依頼】ベルステラ・フォールン様",
+    "title": "【ご依頼】ベルステラ・フォールン様",
+    "image": "/nai_website/images/watermarked/【ご依頼】ベルステラ・フォールン様.webp",
+    "thumbnail": "/nai_website/images/thumbnails/【ご依頼】ベルステラ・フォールン様.webp",
+    "variations": [],
+    "category": "イラスト",
+    "description": "・デザインから立ち絵イラスト制作のご依頼\n・表情差分四種"
+  },
+  {
+    "id": "【制作中】汎用モデル｜モルティナ",
+    "title": "【制作中】汎用モデル｜モルティナ",
+    "image": "/nai_website/images/watermarked/【制作中】汎用モデル｜モルティナ.webp",
+    "thumbnail": "/nai_website/images/thumbnails/【制作中】汎用モデル｜モルティナ.webp",
+    "variations": [],
+    "category": "Live2D",
+    "description": "汎用Live2Dモデル(制作中)\n完成次第無料公開予定\n使用例：配信/動画制作等"
+  },
+  {
     "id": "アニメーション立ち絵｜booth",
     "title": "アニメーション立ち絵｜BOOTH",
     "image": "/nai_website/images/watermarked/アニメーション立ち絵｜booth.webp",
@@ -9,15 +36,15 @@
       "/nai_website/images/watermarked/アニメーション立ち絵｜booth_variation_2.webp"
     ],
     "category": "イラスト",
-    "description": "BOOTHで販売中のアニメーション立ち絵\n使用例：TRPG/動画/配信等\n"
+    "description": "BOOTHで販売中のアニメーション立ち絵\n使用例：TRPG/動画/配信等\n※ココフォリア上で動くように軽量化してあるため、画質が荒いのは仕様です。\n"
   },
   {
     "id": "テスト2",
-    "title": "テスト2",
+    "title": "ナイ.",
     "image": "/nai_website/images/watermarked/テスト2.webp",
     "thumbnail": "/nai_website/images/thumbnails/テスト2.webp",
     "variations": [],
     "category": "Live2D",
-    "description": "テストテスト"
+    "description": "自分用Live2Dモデル"
   }
 ]
