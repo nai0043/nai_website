@@ -1,5 +1,4 @@
 
-
 name: Generate Gallery JSON
 
 on:
@@ -29,7 +28,7 @@ jobs:
       - name: Install dependencies
         run: pip install PyYAML Pillow
 
-      - name: Generate thumbnails and gallery JSON
+      - name: Generate watermarked images, thumbnails and gallery JSON
         run: |
           python - <<'PY'
           import json
@@ -37,16 +36,26 @@ jobs:
           from PIL import Image
           import yaml
 
-          # 大きなイラスト画像にも対応
           Image.MAX_IMAGE_PIXELS = 400_000_000
 
           works = []
 
           image_folder = Path("images")
           thumbnail_folder = image_folder / "thumbnails"
+          watermarked_folder = image_folder / "watermarked"
+
           thumbnail_folder.mkdir(parents=True, exist_ok=True)
+          watermarked_folder.mkdir(parents=True, exist_ok=True)
+
+          watermark_path = image_folder / "watermark.png"
+
+          if not watermark_path.exists():
+              raise FileNotFoundError("images/watermark.png が見つかりません")
 
           public_prefix = "/nai_website/"
+
+          with Image.open(watermark_path) as wm:
+              watermark_original = wm.convert("RGBA")
 
           for file in sorted(Path("content/gallery").glob("*.md")):
               raw = file.read_text(encoding="utf-8")
@@ -61,38 +70,72 @@ jobs:
               data = yaml.safe_load(parts[1]) or {}
 
               image_url = data.get("image", "")
+              display_image_url = image_url
               thumbnail_url = image_url
 
               if image_url.startswith(public_prefix):
                   local_image = Path(image_url[len(public_prefix):])
 
                   if local_image.exists():
-                      thumbnail_name = file.stem + ".webp"
-                      thumbnail_path = thumbnail_folder / thumbnail_name
+                      watermarked_name = file.stem + ".webp"
+                      watermarked_path = watermarked_folder / watermarked_name
 
-                      with Image.open(local_image) as img:
-                          img.thumbnail((800, 800))
+                      with Image.open(local_image) as source:
+                          base = source.convert("RGBA")
 
-                          if img.mode not in ("RGB", "RGBA"):
-                              img = img.convert("RGBA")
+                          mark_size = min(
+                              int(base.width * 0.35),
+                              int(base.height * 0.60)
+                          )
 
-                          img.save(
+                          mark_size = max(mark_size, 1)
+
+                          watermark = watermark_original.resize(
+                              (mark_size, mark_size),
+                              Image.Resampling.LANCZOS
+                          )
+
+                          x = (base.width - mark_size) // 2
+                          y = (base.height - mark_size) // 2
+
+                          base.alpha_composite(watermark, (x, y))
+
+                          base.save(
+                              watermarked_path,
+                              "WEBP",
+                              quality=92,
+                              method=6
+                          )
+
+                          display_image_url = (
+                              public_prefix
+                              + "images/watermarked/"
+                              + watermarked_name
+                          )
+
+                          thumbnail = base.copy()
+                          thumbnail.thumbnail((800, 800))
+
+                          thumbnail_name = file.stem + ".webp"
+                          thumbnail_path = thumbnail_folder / thumbnail_name
+
+                          thumbnail.save(
                               thumbnail_path,
                               "WEBP",
                               quality=85,
                               method=6
                           )
 
-                      thumbnail_url = (
-                          public_prefix
-                          + "images/thumbnails/"
-                          + thumbnail_name
-                      )
+                          thumbnail_url = (
+                              public_prefix
+                              + "images/thumbnails/"
+                              + thumbnail_name
+                          )
 
               works.append({
                   "id": file.stem,
                   "title": data.get("title", ""),
-                  "image": image_url,
+                  "image": display_image_url,
                   "thumbnail": thumbnail_url,
                   "category": data.get("category", ""),
                   "description": data.get("description", "")
@@ -104,10 +147,10 @@ jobs:
           )
           PY
 
-      - name: Commit gallery data and thumbnails
+      - name: Commit gallery data and images
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/gallery.json images/thumbnails/
-          git diff --cached --quiet || git commit -m "Update gallery data and thumbnails"
+          git add data/gallery.json images/thumbnails/ images/watermarked/
+          git diff --cached --quiet || git commit -m "Generate watermarked gallery images"
           git push
