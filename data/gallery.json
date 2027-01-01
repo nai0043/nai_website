@@ -1,5 +1,14 @@
 [
   {
+    "id": "アニメーション立ち絵｜booth",
+    "title": "アニメーション立ち絵｜BOOTH",
+    "image": "/nai_website/images/watermarked/アニメーション立ち絵｜booth.webp",
+    "thumbnail": "/nai_website/images/thumbnails/アニメーション立ち絵｜booth.webp",
+    "variations": [],
+    "category": "イラスト",
+    "description": "BOOTHで販売中のアニメーション立ち絵\n使用例：TRPG/動画/配信等\n"
+  },
+  {
     "id": "テスト2",
     "title": "テスト2",
     "image": "/nai_website/images/watermarked/テスト2.webp",
