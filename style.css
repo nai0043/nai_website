@@ -473,6 +473,11 @@ text-align: left;
     margin-bottom: 25px;
 }
 
+.gallery-image img,
+.work-image img {
+  user-select: none;
+  -webkit-user-drag: none;
+}
 
 /* =========================
    GALLERY PAGE
