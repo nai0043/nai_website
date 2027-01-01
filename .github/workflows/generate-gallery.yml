@@ -58,11 +58,26 @@ jobs:
           with Image.open(watermark_path) as wm:
               watermark_original = wm.convert("RGBA")
 
-          def process_image(image_url, output_name, make_thumbnail=False):
-              if not image_url:
-                  return image_url, image_url
+          def add_watermark(base):
+              mark_size = min(
+                  int(base.width * 0.35),
+                  int(base.height * 0.60)
+              )
+              mark_size = max(mark_size, 1)
 
-              if not isinstance(image_url, str):
+              watermark = watermark_original.resize(
+                  (mark_size, mark_size),
+                  Image.Resampling.LANCZOS
+              )
+
+              x = (base.width - mark_size) // 2
+              y = (base.height - mark_size) // 2
+
+              base.alpha_composite(watermark, (x, y))
+              return base
+
+          def process_image(image_url, output_name, make_thumbnail=False):
+              if not image_url or not isinstance(image_url, str):
                   return image_url, image_url
 
               if not image_url.startswith(public_prefix):
@@ -77,30 +92,61 @@ jobs:
               watermarked_path = watermarked_folder / f"{output_name}.webp"
 
               with Image.open(local_image) as source:
-                  base = source.convert("RGBA")
-
-                  mark_size = min(
-                      int(base.width * 0.35),
-                      int(base.height * 0.60)
-                  )
-                  mark_size = max(mark_size, 1)
-
-                  watermark = watermark_original.resize(
-                      (mark_size, mark_size),
-                      Image.Resampling.LANCZOS
+                  is_animated = (
+                      getattr(source, "is_animated", False)
+                      and getattr(source, "n_frames", 1) > 1
                   )
 
-                  x = (base.width - mark_size) // 2
-                  y = (base.height - mark_size) // 2
+                  if is_animated:
+                      frames = []
+                      durations = []
 
-                  base.alpha_composite(watermark, (x, y))
+                      frame_count = source.n_frames
 
-                  base.save(
-                      watermarked_path,
-                      "WEBP",
-                      quality=92,
-                      method=6
-                  )
+                      for frame_index in range(frame_count):
+                          source.seek(frame_index)
+
+                          frame = source.convert("RGBA").copy()
+                          frame = add_watermark(frame)
+                          frames.append(frame)
+
+                          durations.append(
+                              source.info.get(
+                                  "duration",
+                                  source.info.get("duration", 100)
+                              )
+                          )
+
+                      first_frame = frames[0]
+
+                      first_frame.save(
+                          watermarked_path,
+                          format="WEBP",
+                          save_all=True,
+                          append_images=frames[1:],
+                          duration=durations,
+                          loop=source.info.get("loop", 0),
+                          quality=92,
+                          method=6
+                      )
+
+                      base = first_frame.copy()
+
+                      print(
+                          f"アニメーション維持: {local_image} "
+                          f"({frame_count} frames)"
+                      )
+
+                  else:
+                      base = source.convert("RGBA")
+                      base = add_watermark(base)
+
+                      base.save(
+                          watermarked_path,
+                          format="WEBP",
+                          quality=92,
+                          method=6
+                      )
 
                   display_url = (
                       public_prefix
@@ -114,11 +160,13 @@ jobs:
                       thumbnail = base.copy()
                       thumbnail.thumbnail((800, 800))
 
-                      thumbnail_path = thumbnail_folder / f"{output_name}.webp"
+                      thumbnail_path = (
+                          thumbnail_folder / f"{output_name}.webp"
+                      )
 
                       thumbnail.save(
                           thumbnail_path,
-                          "WEBP",
+                          format="WEBP",
                           quality=85,
                           method=6
                       )
@@ -138,6 +186,7 @@ jobs:
                   continue
 
               parts = raw.split("---", 2)
+
               if len(parts) < 3:
                   continue
 
