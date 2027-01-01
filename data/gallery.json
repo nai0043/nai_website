@@ -4,7 +4,10 @@
     "title": "アニメーション立ち絵｜BOOTH",
     "image": "/nai_website/images/watermarked/アニメーション立ち絵｜booth.webp",
     "thumbnail": "/nai_website/images/thumbnails/アニメーション立ち絵｜booth.webp",
-    "variations": [],
+    "variations": [
+      "/nai_website/images/watermarked/アニメーション立ち絵｜booth_variation_1.webp",
+      "/nai_website/images/watermarked/アニメーション立ち絵｜booth_variation_2.webp"
+    ],
     "category": "イラスト",
     "description": "BOOTHで販売中のアニメーション立ち絵\n使用例：TRPG/動画/配信等\n"
   },
