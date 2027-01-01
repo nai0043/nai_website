@@ -1,13 +1,5 @@
 [
   {
-    "id": "テスト",
-    "title": "テスト",
-    "image": "/nai_website/images/omake.gif",
-    "thumbnail": "/nai_website/images/thumbnails/テスト.webp",
-    "category": "イラスト",
-    "description": "テストテスト"
-  },
-  {
     "id": "テスト2",
     "title": "テスト2",
     "image": "/nai_website/images/model3.png",
