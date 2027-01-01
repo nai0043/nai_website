@@ -16,13 +16,7 @@ collections:
     fields:
       - { label: "タイトル", name: "title", widget: "string" }
       - { label: "作品画像", name: "image", widget: "image" }
-      - label: "差分画像"
-        name: "variations"
-        widget: "list"
-        required: false
-        field:
-          label: "画像"
-          name: "image"
-          widget: "image"
+      - { label: "差分画像", name: "variations", widget: "list", required: false, field: { label: "画像", name: "image", widget: "image" } }
       - { label: "カテゴリー", name: "category", widget: "string" }
       - { label: "説明", name: "description", widget: "text", required: false }
+
